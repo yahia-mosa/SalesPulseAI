@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  # Frontend Service
+  salespulse-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    environment:
+      # Use relative path so requests go to Vite Dev Server (which proxies them)
+      - VITE_API_URL=/api
+      # Tell Vite where to proxy requests to (Internal Docker Network)
+      - API_PROXY_TARGET=http://salespulse-api:8080
+    depends_on:
+      - salespulse-api
+
+  # Backend API Service
+  salespulse-api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=SalesPulseDb;User=sa;Password=YourStrong@Password;TrustServerCertificate=True;
+      - ASPNETCORE_URLS=http://+:8080
+      - ASPNETCORE_ENVIRONMENT=Development
+      # Simple key for dev
+      - Jwt__Key=ThisIsASecretKeyForDevelopmentOnly12345!
+      - Jwt__Issuer=SalesPulse
+      - Jwt__Audience=SalesPulseUsers
+    ports:
+      - "5244:8080"
+    depends_on:
+      - sqlserver
+
+  # Database Service
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourStrong@Password
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlvolume:/var/opt/mssql
+
+volumes:
+  sqlvolume:
