@@ -2,7 +2,19 @@
 
 SalesPulse AI is a unified platform designed for Small and Medium Businesses (SMBs) to manage customers, sales pipelines, marketing campaigns, and team operations. Built with a modern tech stack, it features modular architecture, real-time analytics, and AI-powered insights.
 
-![Dashboard Preview](https://via.placeholder.com/800x450.png?text=Dashboard+Preview)
+## 📸 Screenshots
+
+![Dashboard Overview](salespulsee/Screenshot%202026-03-03%20194429.png)
+
+![Sales Pipeline](salespulsee/Screenshot%202026-03-03%20194446.png)
+
+![CRM & Customers](salespulsee/Screenshot%202026-03-03%20194522.png)
+
+![Task Management](salespulsee/Screenshot%202026-03-03%20194542.png)
+
+![Marketing Campaigns](salespulsee/Screenshot%202026-03-03%20194635.png)
+
+![AI Insights](salespulsee/Screenshot%202026-03-03%20194712.png)
 
 ## 🚀 Key Features
 
